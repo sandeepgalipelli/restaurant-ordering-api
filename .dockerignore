@@ -1,0 +1,52 @@
+# Git
+.git
+.gitignore
+
+# Docker
+docker-compose.yml
+Dockerfile
+.dockerignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# Testing
+# tests/  # Commented out to allow tests to run in container
+*.test
+coverage/
+
+# Documentation
+README.md
+*.md
+
+# Environment
+.env.example
+.env.testing
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Composer
+/vendor/
+composer.lock
+
+# Laravel
+/storage/*.key
+/storage/logs
+/storage/framework/cache
+/storage/framework/sessions
+/storage/framework/testing
+/storage/framework/views
+.phpunit.result.cache
+
+# OS
+.DS_Store
+Thumbs.db
+
+

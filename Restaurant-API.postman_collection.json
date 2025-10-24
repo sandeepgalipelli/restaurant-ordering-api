@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "Restaurant Ordering API",
+    "description": "API collection for testing restaurant ordering endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Regular Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\"burger\", \"fries\", \"coke\"],\n  \"pickup_time\": \"2025-12-26T12:30:00Z\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders"]
+        },
+        "description": "Create a regular order. Will be rejected if kitchen is at full capacity."
+      },
+      "response": []
+    },
+    {
+      "name": "Create VIP Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\"premium_steak\", \"lobster\", \"champagne\"],\n  \"pickup_time\": \"2025-12-26T13:00:00Z\",\n  \"VIP\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders"]
+        },
+        "description": "Create a VIP order. VIP orders bypass kitchen capacity limits."
+      },
+      "response": []
+    },
+    {
+      "name": "List Active Orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/orders/active",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders", "active"]
+        },
+        "description": "Get all orders that are currently being prepared (active status)."
+      },
+      "response": []
+    },
+    {
+      "name": "Complete Order",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/orders/1/complete",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders", "1", "complete"]
+        },
+        "description": "Mark an order as completed. Replace '1' with the actual order ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Create Order - Kitchen Full Scenario",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\"pizza\"],\n  \"pickup_time\": \"2025-12-26T14:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders"]
+        },
+        "description": "Test order creation when kitchen is full (should return 429 with suggested time)."
+      },
+      "response": []
+    },
+    {
+      "name": "Complete Order - Not Found",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/orders/99999/complete",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "orders", "99999", "complete"]
+        },
+        "description": "Test completing a non-existent order (should return 404)."
+      },
+      "response": []
+    }
+  ]
+}
+
+
